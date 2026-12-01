@@ -826,7 +826,7 @@ body.travada .wa-flutua{opacity:0;pointer-events:none}
     <div>
       <h4>Contato</h4>
       <ul>
-        <li><a href="https://wa.me/5561982026679">61 9 8202-6679</a></li>
+        <li><a href="https://wa.me/5561982026679?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20casas%20de%20alto%20padr%C3%A3o%20e%20quero%20conversar%20sobre%20o%20projeto%20da%20nossa%20casa." data-wa-local="contato">61 9 8202-6679</a></li>
         <li><a href="mailto:portodueto@gmail.com?subject=Quero%20iniciar%20meu%20projeto">portodueto@gmail.com</a></li>
         <li><a href="https://www.instagram.com/portodueto">Instagram @portodueto</a></li>
       </ul>
@@ -1071,6 +1071,24 @@ body.travada .wa-flutua{opacity:0;pointer-events:none}
   function ver(){ b.classList.toggle('mostra', window.scrollY > window.innerHeight * .5); }
   window.addEventListener('scroll', ver, {passive:true}); ver();
   b.addEventListener('click', function(){ if (window.gtag) gtag('event', 'clique_whatsapp', {local:'botao_flutuante'}); });
+})();
+</script>
+<script>
+// medição dos cliques: Instagram, guias digitais e WhatsApp do contato
+(function(){
+  function ev(nome, dados){ if (window.gtag) gtag('event', nome, dados); }
+  [].slice.call(document.querySelectorAll('a[href*="instagram.com/portodueto"]')).forEach(function(a){
+    a.addEventListener('click', function(){ ev('clique_instagram', {origem: 'casas', local: a.classList.contains('link-insta') ? 'abaixo_formulario' : 'rodape'}); });
+  });
+  [].slice.call(document.querySelectorAll('#janela-guias a[href*="hotmart"], #janela-guias a.jg-todos')).forEach(function(a){
+    a.addEventListener('click', function(){
+      var li = a.closest('li'); var h = li && li.querySelector('h3');
+      ev('clique_guia', {origem: 'casas', guia: h ? h.textContent.trim() : 'Ver todos os guias'});
+    });
+  });
+  [].slice.call(document.querySelectorAll('a[data-wa-local]')).forEach(function(a){
+    a.addEventListener('click', function(){ ev('clique_whatsapp', {local: a.getAttribute('data-wa-local')}); });
+  });
 })();
 </script>
 </body>
