@@ -517,7 +517,6 @@ body.travada .wa-flutua{opacity:0;pointer-events:none}
 .ji-seguir{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:14px 26px;background:var(--marinho);color:var(--branco);text-decoration:none;font-size:15px;letter-spacing:.03em;transition:background .3s}
 .ji-seguir:hover{background:var(--noite)}
 .ji-seguir svg{width:20px;height:20px;flex:none}
-.ji-agora-nao{display:block;margin-top:16px;background:none;border:0;padding:6px 0;font:inherit;font-size:14px;color:var(--pedra);text-decoration:underline;text-decoration-color:var(--linha);text-underline-offset:4px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -882,9 +881,8 @@ body.travada .wa-flutua{opacity:0;pointer-events:none}
     </button>
     <p class="marca">Instagram</p>
     <h2 id="ji-titulo">Antes de ir embora</h2>
-    <p class="jg-intro">Ainda não é a hora de começar o projeto? Acompanhe no Instagram as Casas Resort que criamos de casal para casal.</p>
+    <p class="jg-intro">Ainda não é a hora de começar o projeto?<br>Acompanhe no Instagram as Casas Resort que criamos de casal para casal.</p>
     <a class="ji-seguir" href="https://www.instagram.com/portodueto/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>Seguir @portodueto</a>
-    <button type="button" class="ji-agora-nao" data-fecha-insta>Agora não</button>
   </div>
 </div>
 
@@ -1111,19 +1109,22 @@ body.travada .wa-flutua{opacity:0;pointer-events:none}
 </script>
 <script>
 // pop-up de saída com o Instagram: no computador, quando o mouse sai pelo topo da janela;
-// no celular, para quem ficou no formulário uns segundos, não enviou e subiu de volta na página.
-// Abre uma vez por visita, nunca para quem enviou o formulário.
+// no celular, para quem ficou no formulário uns segundos sem mexer nele e depois subiu até o topo da página.
+// Abre uma vez por visita. Nunca abre para quem começou a preencher ou enviou o formulário.
 (function(){
   var jan = document.getElementById('janela-insta');
   var sec = document.getElementById('formulario');
   var form = document.getElementById('form-casas');
   if (!jan) return;
-  var CHAVE = 'pd_insta_saida', inicio = Date.now(), enviou = false;
+  var CHAVE = 'pd_insta_saida', inicio = Date.now(), enviou = false, mexeu = false;
   function jaViu(){ try { return sessionStorage.getItem(CHAVE); } catch(e){ return null; } }
   function marcaVisto(){ try { sessionStorage.setItem(CHAVE, '1'); } catch(e){} }
-  if (form) form.addEventListener('submit', function(){ enviou = true; }, true);
+  if (form) {
+    form.addEventListener('submit', function(){ enviou = true; }, true);
+    ['focusin', 'input', 'change', 'pointerdown'].forEach(function(t){ form.addEventListener(t, function(){ mexeu = true; }, true); });
+  }
   function pode(){
-    return !enviou && !jaViu() && jan.hidden && Date.now() - inicio > 8000 && !document.querySelector('#janela-guias.aberta');
+    return !enviou && !mexeu && !jaViu() && jan.hidden && Date.now() - inicio > 8000 && !document.querySelector('#janela-guias.aberta');
   }
   function abre(gatilho){
     if (!pode()) return;
@@ -1147,9 +1148,12 @@ body.travada .wa-flutua{opacity:0;pointer-events:none}
         if (it.isIntersecting) { if (!desde) desde = Date.now(); return; }
         if (desde && Date.now() - desde >= 5000) viuForm = true;
         desde = 0;
-        if (viuForm && it.boundingClientRect.top > 0) abre('subiu_formulario');
       });
     }, {threshold: 0}).observe(sec);
+    // só conta como saída quando a pessoa sobe até a primeira tela da página
+    window.addEventListener('scroll', function(){
+      if (viuForm && window.scrollY < window.innerHeight * 0.5) abre('subiu_ao_topo');
+    }, {passive: true});
   }
 })();
 </script>
