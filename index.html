@@ -513,6 +513,11 @@ body.travada{overflow:hidden}
 .wa-flutua svg{width:30px;height:30px;fill:#fff}
 body.travada .wa-flutua{opacity:0;pointer-events:none}
 @media(max-width:520px){.wa-flutua{right:14px;bottom:14px;width:54px;height:54px}}
+/* pop-up de saída: Instagram */
+.ji-seguir{display:inline-flex;align-items:center;gap:10px;margin-top:26px;padding:14px 26px;background:var(--marinho);color:var(--branco);text-decoration:none;font-size:15px;letter-spacing:.03em;transition:background .3s}
+.ji-seguir:hover{background:var(--noite)}
+.ji-seguir svg{width:20px;height:20px;flex:none}
+.ji-agora-nao{display:block;margin-top:16px;background:none;border:0;padding:6px 0;font:inherit;font-size:14px;color:var(--pedra);text-decoration:underline;text-decoration-color:var(--linha);text-underline-offset:4px;cursor:pointer}
 </style>
 </head>
 <body>
@@ -826,7 +831,7 @@ body.travada .wa-flutua{opacity:0;pointer-events:none}
     <div>
       <h4>Contato</h4>
       <ul>
-        <li><a href="https://wa.me/5561982026679?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20de%20casas%20de%20alto%20padr%C3%A3o%20e%20quero%20conversar%20sobre%20o%20projeto%20da%20nossa%20casa." data-wa-local="contato">61 9 8202-6679</a></li>
+        <li><a href="https://wa.me/5561982026679?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20do%20site%20e%20quero%20conversar%20sobre%20o%20projeto%20da%20nossa%20casa." data-wa-local="contato">61 9 8202-6679</a></li>
         <li><a href="mailto:portodueto@gmail.com?subject=Quero%20iniciar%20meu%20projeto">portodueto@gmail.com</a></li>
         <li><a href="https://www.instagram.com/portodueto">Instagram @portodueto</a></li>
       </ul>
@@ -867,6 +872,19 @@ body.travada .wa-flutua{opacity:0;pointer-events:none}
       <li><h3>Guia de Obra: compras e contratações</h3><p>Para o tempo e a energia de vocês irem para o lugar certo em cada etapa da obra.</p><a href="https://go.hotmart.com/E65892964C" target="_blank" rel="noopener">Conhecer o guia</a></li>
     </ul>
     <a class="jg-todos" href="https://www.portodueto.com/guias">Ver todos os guias</a>
+  </div>
+</div>
+
+<div class="janela-guias" id="janela-insta" role="dialog" aria-modal="true" aria-labelledby="ji-titulo" hidden>
+  <div class="jg-caixa">
+    <button type="button" class="jg-fechar" data-fecha-insta aria-label="Fechar">
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 5l10 10M15 5L5 15"/></svg>
+    </button>
+    <p class="marca">Instagram</p>
+    <h2 id="ji-titulo">Antes de ir embora</h2>
+    <p class="jg-intro">Ainda não é a hora de começar o projeto? Acompanhe no Instagram as Casas Resort que criamos de casal para casal.</p>
+    <a class="ji-seguir" href="https://www.instagram.com/portodueto/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor"/></svg>Seguir @portodueto</a>
+    <button type="button" class="ji-agora-nao" data-fecha-insta>Agora não</button>
   </div>
 </div>
 
@@ -1064,7 +1082,7 @@ body.travada .wa-flutua{opacity:0;pointer-events:none}
   document.getElementById('ano').textContent = new Date().getFullYear();
 })();
 </script>
-<a class="wa-flutua" id="wa-flutua" href="https://wa.me/5561982026679?text=Ol%C3%A1%2C%20Porto%20Dueto%21%20Vim%20pela%20p%C3%A1gina%20de%20casas%20de%20alto%20padr%C3%A3o%20e%20quero%20conversar%20sobre%20o%20projeto%20da%20nossa%20casa." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.4.7 4.7 1.9 6.7L3 29l6.8-2.1c1.9 1 4 1.6 6.2 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.2 1.3-3.9-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.9 10.2 5.2 16 5.2s10.5 4.7 10.5 10.5S21.8 26.2 16 26.2zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.4c.2.2 2.3 3.5 5.6 4.9 2 .9 2.7.9 3.7.8.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
+<a class="wa-flutua" id="wa-flutua" href="https://wa.me/5561982026679?text=Ol%C3%A1!%20Vim%20pela%20p%C3%A1gina%20do%20site%20e%20quero%20conversar%20sobre%20o%20projeto%20da%20nossa%20casa." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3C9 3 3.3 8.7 3.3 15.7c0 2.4.7 4.7 1.9 6.7L3 29l6.8-2.1c1.9 1 4 1.6 6.2 1.6 7 0 12.7-5.7 12.7-12.7S23 3 16 3zm0 23.2c-2 0-3.9-.5-5.5-1.5l-.4-.2-4 1.2 1.3-3.9-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.9 10.2 5.2 16 5.2s10.5 4.7 10.5 10.5S21.8 26.2 16 26.2zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.6l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.1 1.1-1.1 2.7s1.2 3.1 1.3 3.4c.2.2 2.3 3.5 5.6 4.9 2 .9 2.7.9 3.7.8.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></a>
 <script>
 (function(){
   var b = document.getElementById('wa-flutua');
@@ -1078,7 +1096,7 @@ body.travada .wa-flutua{opacity:0;pointer-events:none}
 (function(){
   function ev(nome, dados){ if (window.gtag) gtag('event', nome, dados); }
   [].slice.call(document.querySelectorAll('a[href*="instagram.com/portodueto"]')).forEach(function(a){
-    a.addEventListener('click', function(){ ev('clique_instagram', {origem: 'casas', local: a.classList.contains('link-insta') ? 'abaixo_formulario' : 'rodape'}); });
+    a.addEventListener('click', function(){ ev('clique_instagram', {origem: 'casas', local: a.closest('#janela-insta') ? 'popup_saida' : (a.classList.contains('link-insta') ? 'abaixo_formulario' : 'rodape')}); });
   });
   [].slice.call(document.querySelectorAll('#janela-guias a[href*="hotmart"], #janela-guias a.jg-todos')).forEach(function(a){
     a.addEventListener('click', function(){
@@ -1089,6 +1107,50 @@ body.travada .wa-flutua{opacity:0;pointer-events:none}
   [].slice.call(document.querySelectorAll('a[data-wa-local]')).forEach(function(a){
     a.addEventListener('click', function(){ ev('clique_whatsapp', {local: a.getAttribute('data-wa-local')}); });
   });
+})();
+</script>
+<script>
+// pop-up de saída com o Instagram: no computador, quando o mouse sai pelo topo da janela;
+// no celular, para quem ficou no formulário uns segundos, não enviou e subiu de volta na página.
+// Abre uma vez por visita, nunca para quem enviou o formulário.
+(function(){
+  var jan = document.getElementById('janela-insta');
+  var sec = document.getElementById('formulario');
+  var form = document.getElementById('form-casas');
+  if (!jan) return;
+  var CHAVE = 'pd_insta_saida', inicio = Date.now(), enviou = false;
+  function jaViu(){ try { return sessionStorage.getItem(CHAVE); } catch(e){ return null; } }
+  function marcaVisto(){ try { sessionStorage.setItem(CHAVE, '1'); } catch(e){} }
+  if (form) form.addEventListener('submit', function(){ enviou = true; }, true);
+  function pode(){
+    return !enviou && !jaViu() && jan.hidden && Date.now() - inicio > 8000 && !document.querySelector('#janela-guias.aberta');
+  }
+  function abre(gatilho){
+    if (!pode()) return;
+    marcaVisto();
+    jan.hidden = false;
+    requestAnimationFrame(function(){ jan.classList.add('aberta'); });
+    if (window.gtag) gtag('event', 'popup_instagram', {origem: 'casas', gatilho: gatilho});
+  }
+  function fecha(){ jan.classList.remove('aberta'); setTimeout(function(){ jan.hidden = true; }, 350); }
+  jan.addEventListener('click', function(e){
+    if (e.target === jan || e.target.closest('[data-fecha-insta]') || e.target.closest('.ji-seguir')) fecha();
+  });
+  document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && !jan.hidden) fecha(); });
+  var toque = window.matchMedia('(hover: none), (pointer: coarse)').matches;
+  if (!toque) {
+    document.addEventListener('mouseout', function(e){ if (!e.relatedTarget && e.clientY <= 0) abre('saida_mouse'); });
+  } else if (sec && 'IntersectionObserver' in window) {
+    var desde = 0, viuForm = false;
+    new IntersectionObserver(function(itens){
+      itens.forEach(function(it){
+        if (it.isIntersecting) { if (!desde) desde = Date.now(); return; }
+        if (desde && Date.now() - desde >= 5000) viuForm = true;
+        desde = 0;
+        if (viuForm && it.boundingClientRect.top > 0) abre('subiu_formulario');
+      });
+    }, {threshold: 0}).observe(sec);
+  }
 })();
 </script>
 </body>
