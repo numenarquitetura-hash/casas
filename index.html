@@ -1148,12 +1148,15 @@ body.travada .wa-flutua{opacity:0;pointer-events:none}
         if (it.isIntersecting) { if (!desde) desde = Date.now(); return; }
         if (desde && Date.now() - desde >= 5000) viuForm = true;
         desde = 0;
+        confere();
       });
     }, {threshold: 0}).observe(sec);
     // só conta como saída quando a pessoa sobe até a primeira tela da página
-    window.addEventListener('scroll', function(){
+    function confere(){
+      if (desde && Date.now() - desde >= 5000) viuForm = true;
       if (viuForm && window.scrollY < window.innerHeight * 0.5) abre('subiu_ao_topo');
-    }, {passive: true});
+    }
+    window.addEventListener('scroll', confere, {passive: true});
   }
 })();
 </script>
